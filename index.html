@@ -168,7 +168,67 @@ let audioContext = null;
 let eq = {A:null, B:null};
 let audioSources = {A:null, B:null};
 
+let eqValues = {
+  A:{high:0, mid:0, low:0},
+  B:{high:0, mid:0, low:0}
+};
+
 function setupEQ(d) {
+  if (!audio[d] || !audioContext) return;
+  if (audioSources[d]) return;
+
+  const source = audioContext.createMediaElementSource(audio[d]);
+
+  const low = audioContext.createBiquadFilter();
+  low.type = "lowshelf";
+  low.frequency.value = 250;
+
+  const mid = audioContext.createBiquadFilter();
+  mid.type = "peaking";
+  mid.frequency.value = 1000;
+  mid.Q.value = 1;
+
+  const high = audioContext.createBiquadFilter();
+  high.type = "highshelf";
+  high.frequency.value = 4000;
+
+  low.gain.value = eqValues[d].low;
+  mid.gain.value = eqValues[d].mid;
+  high.gain.value = eqValues[d].high;
+
+  source.connect(low);
+  low.connect(mid);
+  mid.connect(high);
+  high.connect(audioContext.destination);
+
+  audioSources[d] = source;
+  eq[d] = {low, mid, high};
+}
+
+// CONEXIÓN DE CONTROLES HIGH / MID / LOW
+document.querySelectorAll(".deck").forEach((deck,index)=>{
+  const d = index === 0 ? "A" : "B";
+  const sliders = deck.querySelectorAll(".eq input");
+
+  if(sliders.length >= 3){
+    sliders[0].addEventListener("input",()=>{
+      eqValues[d].high = Number(sliders[0].value);
+      if(eq[d]) eq[d].high.gain.value = eqValues[d].high;
+    });
+
+    sliders[1].addEventListener("input",()=>{
+      eqValues[d].mid = Number(sliders[1].value);
+      if(eq[d]) eq[d].mid.gain.value = eqValues[d].mid;
+    });
+
+    sliders[2].addEventListener("input",()=>{
+      eqValues[d].low = Number(sliders[2].value);
+      if(eq[d]) eq[d].low.gain.value = eqValues[d].low;
+    });
+  }
+});
+
+
   if (!audio[d] || !audioContext) return;
 
   if (audioSources[d]) return;
