@@ -311,20 +311,50 @@ message("DECK "+d+(playing[d]?" PLAYING":" PAUSED"));
 function cue(d){if(audio[d]){audio[d].pause();audio[d].currentTime=0;playing[d]=false}message("CUE · DECK "+d)}
 function sync(){message("SYNC · Próximamente sincronización BPM real")}
 function effect(b){b.classList.toggle("active");message("FX SELECTED · "+b.textContent)}
+
 document.getElementById("files").addEventListener("change",e=>{
-[...e.target.files].forEach(f=>{
-let url=URL.createObjectURL(f);files.push({name:f.name,url});
-let i=files.length-1;
-let row=document.createElement("p");
-row.textContent=f.name+" ";
-["A","B"].forEach(d=>{
-let b=document.createElement("button");b.textContent="LOAD "+d;
-b.onclick=()=>{if(audio[d])audio[d].pause();audio[d]=new Audio(url);playing[d]=false;document.getElementById("track"+d).textContent=f.name;message("TRACK LOADED · DECK "+d)};
-row.appendChild(b);
+  [...e.target.files].forEach(f=>{
+    let url=URL.createObjectURL(f);
+    files.push({name:f.name,url});
+
+    let row=document.createElement("p");
+    row.textContent=f.name+" ";
+
+    ["A","B"].forEach(d=>{
+      let b=document.createElement("button");
+      b.textContent="LOAD "+d;
+
+      b.onclick=()=>{
+        if(audio[d]){
+          audio[d].pause();
+        }
+
+        if(audioSources[d]){
+          audioSources[d].disconnect();
+          audioSources[d]=null;
+        }
+
+        if(eq[d]){
+          eq[d].low.disconnect();
+          eq[d].mid.disconnect();
+          eq[d].high.disconnect();
+          eq[d]=null;
+        }
+
+        audio[d]=new Audio(url);
+        playing[d]=false;
+
+        document.getElementById("track"+d).textContent=f.name;
+        message("TRACK LOADED · DECK "+d);
+      };
+
+      row.appendChild(b);
+    });
+
+    document.getElementById("library").appendChild(row);
+  });
 });
-document.getElementById("library").appendChild(row);
-});
-});
+
 ["A","B"].forEach(d=>{
 let disc=document.getElementById("disc"+d);
 disc.addEventListener("pointerdown",()=>message("JOG · DECK "+d));
