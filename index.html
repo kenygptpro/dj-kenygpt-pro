@@ -162,6 +162,41 @@ input[type=range]{width:100%;accent-color:#20dafa}
 </main>
 <script>
 let audio={A:null,B:null},playing={A:false,B:false},files=[];
+  
+// DJ KENYGPT PRO · MOTOR DE ECUALIZACIÓN
+let audioContext = null;
+let eq = {A:null, B:null};
+let audioSources = {A:null, B:null};
+
+function setupEQ(d) {
+  if (!audio[d] || !audioContext) return;
+
+  if (audioSources[d]) return;
+
+  const source = audioContext.createMediaElementSource(audio[d]);
+
+  const low = audioContext.createBiquadFilter();
+  low.type = "lowshelf";
+  low.frequency.value = 250;
+
+  const mid = audioContext.createBiquadFilter();
+  mid.type = "peaking";
+  mid.frequency.value = 1000;
+  mid.Q.value = 1;
+
+  const high = audioContext.createBiquadFilter();
+  high.type = "highshelf";
+  high.frequency.value = 4000;
+
+  source.connect(low);
+  low.connect(mid);
+  mid.connect(high);
+  high.connect(audioContext.destination);
+
+  audioSources[d] = source;
+  eq[d] = {low, mid, high};
+}
+
 const fxNames=["DELAY","ECHO","PING PONG","SPIRAL","REVERB","TRANS","FILTER","FLANGER","PHASER","PITCH","SLIP ROLL","ROLL","VINYL BRAKE","HELIX"];
 document.getElementById("beatfx").innerHTML=fxNames.map(x=>'<button onclick="effect(this)">'+x+'</button>').join("");
 function tab(id,b){
@@ -170,7 +205,44 @@ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"))
 b.classList.add("active");
 }
 function message(t){document.getElementById("status").textContent=t}
+
 function playDeck(d){
+  if(!audio[d]){
+    message("Carga una canción desde MUSIC para usar el deck "+d);
+    return;
+  }
+
+  if(playing[d]){
+    audio[d].pause();
+    playing[d]=false;
+  } else {
+    try {
+      if(!audioContext){
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+
+      setupEQ(d);
+
+      if(audioContext.state === "suspended"){
+        audioContext.resume();
+      }
+
+      audio[d].play().then(()=>{
+        playing[d]=true;
+        message("DECK "+d+" PLAYING · EQ ACTIVE");
+      }).catch(()=>{
+        playing[d]=false;
+        message("No se pudo iniciar el audio");
+      });
+
+    } catch(error) {
+      message("ERROR DE AUDIO: "+error.message);
+    }
+  }
+
+  if(!playing[d]) message("DECK "+d+" PAUSED");
+}
+
 if(!audio[d]){message("Carga una canción desde MUSIC para usar el deck "+d);return}
 if(playing[d]){audio[d].pause();playing[d]=false}
 else{audio[d].play();playing[d]=true}
