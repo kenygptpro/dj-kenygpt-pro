@@ -40,7 +40,8 @@ main{padding:10px;max-width:900px;margin:auto}
   margin:10px auto;border-radius:50%;
   background:repeating-radial-gradient(circle,#171a27 0 4px,#33394b 5px 7px);
   border:5px solid #59617b;display:grid;place-items:center;
-  touch-action:none
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  will-change:transform
 }
 .disc span{
   width:32%;height:32%;border-radius:50%;
@@ -206,6 +207,7 @@ const audioSources={A:null,B:null};
 const eq={A:null,B:null};
 const filters={A:null,B:null};
 const gains={A:null,B:null};
+
 const eqValues={
   A:{high:0,mid:0,low:0},
   B:{high:0,mid:0,low:0}
@@ -221,15 +223,16 @@ function tab(id,b){
   ["mix","music","fx"].forEach(x=>{
     document.getElementById(x).hidden=x!==id;
   });
+
   document.querySelectorAll("nav button").forEach(x=>{
     x.classList.remove("active");
   });
+
   b.classList.add("active");
 }
 
 function createAudioEngine(d){
   if(!audio[d] || !audioContext) return;
-
   if(audioSources[d]) return;
 
   const source=audioContext.createMediaElementSource(audio[d]);
@@ -268,6 +271,8 @@ function createAudioEngine(d){
   eq[d]={low,mid,high};
   filters[d]=filter;
   gains[d]=gain;
+
+  updateVolumes();
 }
 
 async function playDeck(d){
@@ -279,10 +284,12 @@ async function playDeck(d){
   try{
     if(!audioContext){
       const AC=window.AudioContext || window.webkitAudioContext;
+
       if(!AC){
         message("AUDIO NOT SUPPORTED");
         return;
       }
+
       audioContext=new AC();
     }
 
@@ -366,14 +373,17 @@ function connectEQ(){
 }
 
 function updateVolumes(){
-  if(!gains.A || !gains.B) return;
-
   const cross=Number(document.getElementById("crossfader").value)/100;
   const volA=Number(document.getElementById("volumeA").value)/100;
   const volB=Number(document.getElementById("volumeB").value)/100;
 
-  gains.A.gain.value=volA*Math.cos(cross*Math.PI/2);
-  gains.B.gain.value=volB*Math.sin(cross*Math.PI/2);
+  if(gains.A){
+    gains.A.gain.value=volA*Math.cos(cross*Math.PI/2);
+  }
+
+  if(gains.B){
+    gains.B.gain.value=volB*Math.sin(cross*Math.PI/2);
+  }
 }
 
 ["volumeA","volumeB","crossfader"].forEach(id=>{
@@ -422,9 +432,11 @@ document.getElementById("files").addEventListener("change",e=>{
     ["A","B"].forEach(d=>{
       const button=document.createElement("button");
       button.textContent="LOAD "+d;
+
       button.addEventListener("click",()=>{
         loadTrack(d,url,file.name);
       });
+
       row.appendChild(button);
     });
 
@@ -434,13 +446,87 @@ document.getElementById("files").addEventListener("change",e=>{
   e.target.value="";
 });
 
+/* JOG WHEEL · KENYGPT PRO */
+
+const jogState={
+  A:{active:false,angle:0,rotation:0},
+  B:{active:false,angle:0,rotation:0}
+};
+
+function getJogAngle(e,disc){
+  const rect=disc.getBoundingClientRect();
+
+  const x=e.clientX-(rect.left+rect.width/2);
+  const y=e.clientY-(rect.top+rect.height/2);
+
+  return Math.atan2(y,x);
+}
+
+function updateJog(d,e){
+  const disc=document.getElementById("disc"+d);
+  const state=jogState[d];
+
+  if(!state.active || !audio[d]) return;
+
+  const newAngle=getJogAngle(e,disc);
+  let delta=newAngle-state.angle;
+
+  if(delta>Math.PI) delta-=Math.PI*2;
+  if(delta< -Math.PI) delta+=Math.PI*2;
+
+  state.angle=newAngle;
+
+  const duration=audio[d].duration;
+  const nextTime=audio[d].currentTime+(delta*0.5);
+
+  const maxTime=Number.isFinite(duration)
+    ? Math.max(0,duration-0.05)
+    : Infinity;
+
+  audio[d].currentTime=Math.max(
+    0,
+    Math.min(nextTime,maxTime)
+  );
+
+  state.rotation+=delta*(180/Math.PI);
+
+  disc.style.transform="rotate("+state.rotation+"deg)";
+}
+
 ["A","B"].forEach(d=>{
-  document.getElementById("disc"+d).addEventListener("pointerdown",()=>{
-    message("JOG · DECK "+d);
+  const disc=document.getElementById("disc"+d);
+
+  disc.addEventListener("pointerdown",e=>{
+    if(!audio[d]){
+      message("LOAD A TRACK · DECK "+d);
+      return;
+    }
+
+    e.preventDefault();
+
+    jogState[d].active=true;
+    jogState[d].angle=getJogAngle(e,disc);
+
+    disc.setPointerCapture(e.pointerId);
+
+    message("JOG ACTIVE · DECK "+d);
   });
+
+  disc.addEventListener("pointermove",e=>{
+    updateJog(d,e);
+  });
+
+  function stopJog(){
+    jogState[d].active=false;
+  }
+
+  disc.addEventListener("pointerup",stopJog);
+  disc.addEventListener("pointercancel",stopJog);
 });
 
 connectEQ();
+updateVolumes();
+
 </script>
 </body>
 </html>
