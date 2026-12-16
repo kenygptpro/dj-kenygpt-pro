@@ -2,57 +2,152 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>DJ KENYGPT PRO</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #080808;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    header {
-      padding: 30px 15px;
-      background: #151515;
-      border-bottom: 2px solid #00e5ff;
-    }
-    h1 { letter-spacing: 3px; }
-    .subtitle { color: #00e5ff; }
-    main { padding: 25px 15px; }
-    .panel {
-      max-width: 500px;
-      margin: 20px auto;
-      padding: 25px;
-      background: #191919;
-      border: 1px solid #333;
-      border-radius: 16px;
-    }
-    button {
-      padding: 14px 22px;
-      margin: 8px;
-      border: 0;
-      border-radius: 10px;
-      background: #00e5ff;
-      color: #000;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080910">
+<title>DJ KENYGPT PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080910;color:#f5f6ff;font-family:Arial,sans-serif}
+header{padding:17px 12px;text-align:center;background:#10121c;border-bottom:1px solid #343b58}
+h1{margin:0;font-size:23px;letter-spacing:3px}
+header small{color:#37ddff;letter-spacing:3px}
+nav{display:flex;gap:8px;padding:10px;overflow:auto}
+nav button{flex:1;white-space:nowrap}
+button{border:1px solid #39415c;background:#1b2030;color:white;padding:12px;border-radius:9px;font-weight:bold}
+button.active,.play{background:#12c9ee;color:#05070b;border-color:#12c9ee}
+main{padding:10px;max-width:900px;margin:auto}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deck,.section{background:#141724;border:1px solid #343b55;border-radius:13px;padding:12px;margin-bottom:12px}
+.deck h2{text-align:center;color:#40dcff;margin:5px}
+.track{font-size:12px;color:#9ba6c5;text-align:center;padding:10px}
+.disc{width:min(36vw,145px);height:min(36vw,145px);margin:10px auto;border-radius:50%;background:repeating-radial-gradient(circle,#171a27 0 4px,#33394b 5px 7px);border:5px solid #59617b;display:grid;place-items:center;touch-action:none}
+.disc span{width:32%;height:32%;border-radius:50%;background:linear-gradient(135deg,#23dfff,#7655ff);display:grid;place-items:center;color:#05070b;font-weight:bold}
+.controls{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.controls button{padding:10px 12px}
+.eq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px;text-align:center}
+.eq label{font-size:11px;color:#aab4d0}
+input[type=range]{width:100%;accent-color:#20dafa}
+.knob{margin:9px 0}
+.knob input{accent-color:#b56bff}
+.section h3{margin:4px 0 13px;color:#40dcff;font-size:14px;letter-spacing:1px}
+.effects{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.effects button{font-size:11px;padding:12px 4px}
+.mixer{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.center{text-align:center}
+#status{color:#36e4ff;font-size:12px;text-align:center;padding:8px}
+@media(min-width:650px){.decks{gap:18px}.deck{padding:20px}.disc{width:180px;height:180px}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>DJ KENYGPT PRO</h1>
-    <div class="subtitle">PROFESSIONAL DJ SYSTEM</div>
-  </header>
-  <main>
-    <section class="panel">
-      <h2>WELCOME DJ</h2>
-      <p>Tu cabina de DJ comienza aquí.</p>
-      <button onclick="alert('DJ KENYGPT PRO')">START MIXING</button>
-    </section>
-  </main>
+<header>
+<h1>DJ KENYGPT PRO</h1>
+<small>PROFESSIONAL DJ SYSTEM</small>
+</header>
+<nav>
+<button class="active" onclick="tab('mix',this)">MIXER</button>
+<button onclick="tab('music',this)">MUSIC</button>
+<button onclick="tab('fx',this)">EFFECTS</button>
+</nav>
+<main>
+<div id="mix">
+<div class="decks">
+<section class="deck" id="deckA">
+<h2>DECK A</h2><div class="track" id="trackA">NO TRACK LOADED</div>
+<div class="disc" id="discA"><span>A</span></div>
+<div class="controls">
+<button class="play" onclick="playDeck('A')">▶ PLAY</button>
+<button onclick="cue('A')">CUE</button>
+<button onclick="sync()">SYNC</button>
+</div>
+<div class="eq">
+<div><label>HIGH</label><input type="range" min="-12" max="6" value="0"></div>
+<div><label>MID</label><input type="range" min="-12" max="6" value="0"></div>
+<div><label>LOW</label><input type="range" min="-12" max="6" value="0"></div>
+</div>
+<div class="knob"><label>FILTER</label><input type="range" min="-100" max="100" value="0"></div>
+</section>
+<section class="deck" id="deckB">
+<h2>DECK B</h2><div class="track" id="trackB">NO TRACK LOADED</div>
+<div class="disc" id="discB"><span>B</span></div>
+<div class="controls">
+<button class="play" onclick="playDeck('B')">▶ PLAY</button>
+<button onclick="cue('B')">CUE</button>
+<button onclick="sync()">SYNC</button>
+</div>
+<div class="eq">
+<div><label>HIGH</label><input type="range" min="-12" max="6" value="0"></div>
+<div><label>MID</label><input type="range" min="-12" max="6" value="0"></div>
+<div><label>LOW</label><input type="range" min="-12" max="6" value="0"></div>
+</div>
+<div class="knob"><label>FILTER</label><input type="range" min="-100" max="100" value="0"></div>
+</section>
+</div>
+<section class="section">
+<h3>MASTER MIXER</h3>
+<div class="mixer">
+<div><label>CHANNEL A</label><input type="range" min="0" max="100" value="80"></div>
+<div><label>CHANNEL B</label><input type="range" min="0" max="100" value="80"></div>
+</div>
+<div class="center"><label>CROSSFADER</label><input type="range" min="0" max="100" value="50"></div>
+</section>
+</div>
+<div id="fx" hidden>
+<section class="section"><h3>SOUND COLOR FX</h3><div class="effects">
+<button onclick="effect(this)">SPACE</button><button onclick="effect(this)">DUB ECHO</button><button onclick="effect(this)">SWEEP</button><button onclick="effect(this)">NOISE</button><button onclick="effect(this)">CRUSH</button><button onclick="effect(this)">FILTER</button>
+</div></section>
+<section class="section"><h3>BEAT FX</h3><div class="effects" id="beatfx"></div></section>
+<section class="section"><h3>KENYGPT EXCLUSIVE FX</h3><div class="effects">
+<button onclick="effect(this)">KENY SPACE</button><button onclick="effect(this)">KENY LASER</button><button onclick="effect(this)">KENY ACID</button><button onclick="effect(this)">KENY PULSE</button><button onclick="effect(this)">KENY DROP</button><button onclick="effect(this)">KENY REVERSE</button>
+</div></section>
+</div>
+<div id="music" hidden>
+<section class="section">
+<h3>MUSIC LIBRARY</h3>
+<p>Selecciona música desde los archivos de tu iPhone.</p>
+<input type="file" id="files" accept="audio/*" multiple>
+<div id="library"></div>
+</section>
+</div>
+<div id="status">SYSTEM READY · DJ KENYGPT PRO</div>
+</main>
+<script>
+let audio={A:null,B:null},playing={A:false,B:false},files=[];
+const fxNames=["DELAY","ECHO","PING PONG","SPIRAL","REVERB","TRANS","FILTER","FLANGER","PHASER","PITCH","SLIP ROLL","ROLL","VINYL BRAKE","HELIX"];
+document.getElementById("beatfx").innerHTML=fxNames.map(x=>'<button onclick="effect(this)">'+x+'</button>').join("");
+function tab(id,b){
+["mix","music","fx"].forEach(x=>document.getElementById(x).hidden=x!==id);
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+}
+function message(t){document.getElementById("status").textContent=t}
+function playDeck(d){
+if(!audio[d]){message("Carga una canción desde MUSIC para usar el deck "+d);return}
+if(playing[d]){audio[d].pause();playing[d]=false}
+else{audio[d].play();playing[d]=true}
+message("DECK "+d+(playing[d]?" PLAYING":" PAUSED"));
+}
+function cue(d){if(audio[d]){audio[d].pause();audio[d].currentTime=0;playing[d]=false}message("CUE · DECK "+d)}
+function sync(){message("SYNC · Próximamente sincronización BPM real")}
+function effect(b){b.classList.toggle("active");message("FX SELECTED · "+b.textContent)}
+document.getElementById("files").addEventListener("change",e=>{
+[...e.target.files].forEach(f=>{
+let url=URL.createObjectURL(f);files.push({name:f.name,url});
+let i=files.length-1;
+let row=document.createElement("p");
+row.textContent=f.name+" ";
+["A","B"].forEach(d=>{
+let b=document.createElement("button");b.textContent="LOAD "+d;
+b.onclick=()=>{if(audio[d])audio[d].pause();audio[d]=new Audio(url);playing[d]=false;document.getElementById("track"+d).textContent=f.name;message("TRACK LOADED · DECK "+d)};
+row.appendChild(b);
+});
+document.getElementById("library").appendChild(row);
+});
+});
+["A","B"].forEach(d=>{
+let disc=document.getElementById("disc"+d);
+disc.addEventListener("pointerdown",()=>message("JOG · DECK "+d));
+});
+</script>
 </body>
 </html>
