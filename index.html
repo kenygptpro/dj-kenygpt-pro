@@ -1,364 +1,446 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>DJ KENYGPT PRO</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #080808;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    header {
-      padding: 30px 15px;
-      background: #151515;
-      border-bottom: 2px solid #00e5ff;
-    }
-    h1 { letter-spacing: 3px; }
-    .subtitle { color: #00e5ff; }
-    main { padding: 25px 15px; }
-    .panel {
-      max-width: 500px;
-      margin: 20px auto;
-      padding: 25px;
-      background: #191919;
-      border: 1px solid #333;
-      border-radius: 16px;
-    }
-    button {
-      padding: 14px 22px;
-      margin: 8px;
-      border: 0;
-      border-radius: 10px;
-      background: #00e5ff;
-      color: #000;
-      font-weight: bold;
-    }
-  </style>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#080910">
 <title>DJ KENYGPT PRO</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080910;color:#f5f6ff;font-family:Arial,sans-serif}
-header{padding:17px 12px;text-align:center;background:#10121c;border-bottom:1px solid #343b58}
+body{
+  margin:0;background:#080910;color:#f5f6ff;
+  font-family:Arial,sans-serif
+}
+header{
+  padding:20px 12px;text-align:center;
+  background:#10121c;border-bottom:2px solid #12c9ee
+}
 h1{margin:0;font-size:23px;letter-spacing:3px}
 header small{color:#37ddff;letter-spacing:3px}
-nav{display:flex;gap:8px;padding:10px;overflow:auto}
-nav button{flex:1;white-space:nowrap}
-button{border:1px solid #39415c;background:#1b2030;color:white;padding:12px;border-radius:9px;font-weight:bold}
-button.active,.play{background:#12c9ee;color:#05070b;border-color:#12c9ee}
+nav{display:flex;gap:7px;padding:10px;max-width:900px;margin:auto}
+button{
+  border:1px solid #39415c;background:#1b2030;
+  color:white;padding:12px;border-radius:9px;
+  font-weight:bold;cursor:pointer
+}
+button.active,.play{background:#12c9ee;color:#05070b}
+nav button{flex:1}
 main{padding:10px;max-width:900px;margin:auto}
 .decks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.deck,.section{background:#141724;border:1px solid #343b55;border-radius:13px;padding:12px;margin-bottom:12px}
+.deck,.section{
+  background:#141724;border:1px solid #343b55;
+  border-radius:13px;padding:12px;margin-bottom:12px
+}
 .deck h2{text-align:center;color:#40dcff;margin:5px}
-.track{font-size:12px;color:#9ba6c5;text-align:center;padding:10px}
-.disc{width:min(36vw,145px);height:min(36vw,145px);margin:10px auto;border-radius:50%;background:repeating-radial-gradient(circle,#171a27 0 4px,#33394b 5px 7px);border:5px solid #59617b;display:grid;place-items:center;touch-action:none}
-.disc span{width:32%;height:32%;border-radius:50%;background:linear-gradient(135deg,#23dfff,#7655ff);display:grid;place-items:center;color:#05070b;font-weight:bold}
+.track{font-size:12px;color:#9ba6c5;text-align:center;padding:10px;overflow-wrap:anywhere}
+.disc{
+  width:min(36vw,145px);height:min(36vw,145px);
+  margin:10px auto;border-radius:50%;
+  background:repeating-radial-gradient(circle,#171a27 0 4px,#33394b 5px 7px);
+  border:5px solid #59617b;display:grid;place-items:center;
+  touch-action:none
+}
+.disc span{
+  width:32%;height:32%;border-radius:50%;
+  background:linear-gradient(135deg,#23dfff,#7655ff);
+  display:grid;place-items:center;color:#05070b;font-weight:bold
+}
 .controls{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
-.controls button{padding:10px 12px}
+.controls button{padding:10px}
 .eq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px;text-align:center}
-.eq label{font-size:11px;color:#aab4d0}
+.eq label,.knob label{font-size:11px;color:#aab4d0}
 input[type=range]{width:100%;accent-color:#20dafa}
-.knob{margin:9px 0}
-.knob input{accent-color:#b56bff}
+.knob{margin:12px 0;text-align:center}
 .section h3{margin:4px 0 13px;color:#40dcff;font-size:14px;letter-spacing:1px}
 .effects{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .effects button{font-size:11px;padding:12px 4px}
 .mixer{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .center{text-align:center}
-#status{color:#36e4ff;font-size:12px;text-align:center;padding:8px}
-@media(min-width:650px){.decks{gap:18px}.deck{padding:20px}.disc{width:180px;height:180px}}
+#status{color:#36e4ff;font-size:12px;text-align:center;padding:12px}
+#library p{overflow-wrap:anywhere;border-bottom:1px solid #343b55;padding:8px}
+[hidden]{display:none!important}
+@media(max-width:430px){
+  .deck{padding:8px}
+  .controls button{font-size:11px;padding:9px 7px}
+  .effects{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
+
 <body>
-  <header>
-    <h1>DJ KENYGPT PRO</h1>
-    <div class="subtitle">PROFESSIONAL DJ SYSTEM</div>
-  </header>
-  <main>
-    <section class="panel">
-      <h2>WELCOME DJ</h2>
-      <p>Tu cabina de DJ comienza aquí.</p>
-      <button onclick="alert('DJ KENYGPT PRO')">START MIXING</button>
-    </section>
-  </main>
+
 <header>
-<h1>DJ KENYGPT PRO</h1>
-<small>PROFESSIONAL DJ SYSTEM</small>
+  <h1>DJ KENYGPT PRO</h1>
+  <small>PROFESSIONAL DJ SYSTEM</small>
 </header>
+
 <nav>
-<button class="active" onclick="tab('mix',this)">MIXER</button>
-<button onclick="tab('music',this)">MUSIC</button>
-<button onclick="tab('fx',this)">EFFECTS</button>
+  <button class="active" onclick="tab('mix',this)">MIXER</button>
+  <button onclick="tab('music',this)">MUSIC</button>
+  <button onclick="tab('fx',this)">EFFECTS</button>
 </nav>
+
 <main>
+
 <div id="mix">
-<div class="decks">
-<section class="deck" id="deckA">
-<h2>DECK A</h2><div class="track" id="trackA">NO TRACK LOADED</div>
-<div class="disc" id="discA"><span>A</span></div>
-<div class="controls">
-<button class="play" onclick="playDeck('A')">▶ PLAY</button>
-<button onclick="cue('A')">CUE</button>
-<button onclick="sync()">SYNC</button>
+  <div class="decks">
+
+    <section class="deck" id="deckA">
+      <h2>DECK A</h2>
+      <div class="track" id="trackA">NO TRACK LOADED</div>
+      <div class="disc" id="discA"><span>A</span></div>
+
+      <div class="controls">
+        <button class="play" onclick="playDeck('A')">▶ PLAY</button>
+        <button onclick="cue('A')">CUE</button>
+        <button onclick="sync()">SYNC</button>
+      </div>
+
+      <div class="eq">
+        <div><label>HIGH</label><input type="range" min="-12" max="6" value="0"></div>
+        <div><label>MID</label><input type="range" min="-12" max="6" value="0"></div>
+        <div><label>LOW</label><input type="range" min="-12" max="6" value="0"></div>
+      </div>
+
+      <div class="knob">
+        <label>FILTER</label>
+        <input class="filter-control" type="range" min="-100" max="100" value="0">
+      </div>
+    </section>
+
+    <section class="deck" id="deckB">
+      <h2>DECK B</h2>
+      <div class="track" id="trackB">NO TRACK LOADED</div>
+      <div class="disc" id="discB"><span>B</span></div>
+
+      <div class="controls">
+        <button class="play" onclick="playDeck('B')">▶ PLAY</button>
+        <button onclick="cue('B')">CUE</button>
+        <button onclick="sync()">SYNC</button>
+      </div>
+
+      <div class="eq">
+        <div><label>HIGH</label><input type="range" min="-12" max="6" value="0"></div>
+        <div><label>MID</label><input type="range" min="-12" max="6" value="0"></div>
+        <div><label>LOW</label><input type="range" min="-12" max="6" value="0"></div>
+      </div>
+
+      <div class="knob">
+        <label>FILTER</label>
+        <input class="filter-control" type="range" min="-100" max="100" value="0">
+      </div>
+    </section>
+
+  </div>
+
+  <section class="section">
+    <h3>MASTER MIXER</h3>
+    <div class="mixer">
+      <div>
+        <label>CHANNEL A</label>
+        <input id="volumeA" type="range" min="0" max="100" value="80">
+      </div>
+      <div>
+        <label>CHANNEL B</label>
+        <input id="volumeB" type="range" min="0" max="100" value="80">
+      </div>
+    </div>
+    <div class="center">
+      <label>CROSSFADER</label>
+      <input id="crossfader" type="range" min="0" max="100" value="50">
+    </div>
+  </section>
 </div>
-<div class="eq">
-<div><label>HIGH</label><input type="range" min="-12" max="6" value="0"></div>
-<div><label>MID</label><input type="range" min="-12" max="6" value="0"></div>
-<div><label>LOW</label><input type="range" min="-12" max="6" value="0"></div>
-</div>
-<div class="knob"><label>FILTER</label><input type="range" min="-100" max="100" value="0"></div>
-</section>
-<section class="deck" id="deckB">
-<h2>DECK B</h2><div class="track" id="trackB">NO TRACK LOADED</div>
-<div class="disc" id="discB"><span>B</span></div>
-<div class="controls">
-<button class="play" onclick="playDeck('B')">▶ PLAY</button>
-<button onclick="cue('B')">CUE</button>
-<button onclick="sync()">SYNC</button>
-</div>
-<div class="eq">
-<div><label>HIGH</label><input type="range" min="-12" max="6" value="0"></div>
-<div><label>MID</label><input type="range" min="-12" max="6" value="0"></div>
-<div><label>LOW</label><input type="range" min="-12" max="6" value="0"></div>
-</div>
-<div class="knob"><label>FILTER</label><input type="range" min="-100" max="100" value="0"></div>
-</section>
-</div>
-<section class="section">
-<h3>MASTER MIXER</h3>
-<div class="mixer">
-<div><label>CHANNEL A</label><input type="range" min="0" max="100" value="80"></div>
-<div><label>CHANNEL B</label><input type="range" min="0" max="100" value="80"></div>
-</div>
-<div class="center"><label>CROSSFADER</label><input type="range" min="0" max="100" value="50"></div>
-</section>
-</div>
+
 <div id="fx" hidden>
-<section class="section"><h3>SOUND COLOR FX</h3><div class="effects">
-<button onclick="effect(this)">SPACE</button><button onclick="effect(this)">DUB ECHO</button><button onclick="effect(this)">SWEEP</button><button onclick="effect(this)">NOISE</button><button onclick="effect(this)">CRUSH</button><button onclick="effect(this)">FILTER</button>
-</div></section>
-<section class="section"><h3>BEAT FX</h3><div class="effects" id="beatfx"></div></section>
-<section class="section"><h3>KENYGPT EXCLUSIVE FX</h3><div class="effects">
-<button onclick="effect(this)">KENY SPACE</button><button onclick="effect(this)">KENY LASER</button><button onclick="effect(this)">KENY ACID</button><button onclick="effect(this)">KENY PULSE</button><button onclick="effect(this)">KENY DROP</button><button onclick="effect(this)">KENY REVERSE</button>
-</div></section>
+  <section class="section">
+    <h3>SOUND COLOR FX</h3>
+    <div class="effects">
+      <button onclick="effect(this)">SPACE</button>
+      <button onclick="effect(this)">DUB ECHO</button>
+      <button onclick="effect(this)">SWEEP</button>
+      <button onclick="effect(this)">NOISE</button>
+      <button onclick="effect(this)">CRUSH</button>
+      <button onclick="effect(this)">FILTER</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>BEAT FX</h3>
+    <div class="effects" id="beatfx"></div>
+  </section>
+
+  <section class="section">
+    <h3>KENYGPT EXCLUSIVE FX</h3>
+    <div class="effects">
+      <button onclick="effect(this)">KENY SPACE</button>
+      <button onclick="effect(this)">KENY LASER</button>
+      <button onclick="effect(this)">KENY ACID</button>
+      <button onclick="effect(this)">KENY PULSE</button>
+      <button onclick="effect(this)">KENY DROP</button>
+      <button onclick="effect(this)">KENY REVERSE</button>
+    </div>
+  </section>
 </div>
+
 <div id="music" hidden>
-<section class="section">
-<h3>MUSIC LIBRARY</h3>
-<p>Selecciona música desde los archivos de tu iPhone.</p>
-<input type="file" id="files" accept="audio/*" multiple>
-<div id="library"></div>
-</section>
+  <section class="section">
+    <h3>MUSIC LIBRARY</h3>
+    <p>Selecciona música desde los archivos de tu iPhone.</p>
+    <input type="file" id="files" accept="audio/*" multiple>
+    <div id="library"></div>
+  </section>
 </div>
+
 <div id="status">SYSTEM READY · DJ KENYGPT PRO</div>
 </main>
-<script>
-let audio={A:null,B:null},playing={A:false,B:false},files=[];
-  
-// DJ KENYGPT PRO · MOTOR DE ECUALIZACIÓN
-let audioContext = null;
-let eq = {A:null, B:null};
-let audioSources = {A:null, B:null};
 
-let eqValues = {
-  A:{high:0, mid:0, low:0},
-  B:{high:0, mid:0, low:0}
+<script>
+"use strict";
+
+const audio={A:null,B:null};
+const playing={A:false,B:false};
+const audioSources={A:null,B:null};
+const eq={A:null,B:null};
+const filters={A:null,B:null};
+const gains={A:null,B:null};
+const eqValues={
+  A:{high:0,mid:0,low:0},
+  B:{high:0,mid:0,low:0}
 };
 
-function setupEQ(d) {
-  if (!audio[d] || !audioContext) return;
-  if (audioSources[d]) return;
+let audioContext=null;
 
-  const source = audioContext.createMediaElementSource(audio[d]);
-
-  const low = audioContext.createBiquadFilter();
-  low.type = "lowshelf";
-  low.frequency.value = 250;
-
-  const mid = audioContext.createBiquadFilter();
-  mid.type = "peaking";
-  mid.frequency.value = 1000;
-  mid.Q.value = 1;
-
-  const high = audioContext.createBiquadFilter();
-  high.type = "highshelf";
-  high.frequency.value = 4000;
-
-  low.gain.value = eqValues[d].low;
-  mid.gain.value = eqValues[d].mid;
-  high.gain.value = eqValues[d].high;
-
-  source.connect(low);
-  low.connect(mid);
-  mid.connect(high);
-  high.connect(audioContext.destination);
-
-  audioSources[d] = source;
-  eq[d] = {low, mid, high};
+function message(t){
+  document.getElementById("status").textContent=t;
 }
 
-// CONEXIÓN DE CONTROLES HIGH / MID / LOW
-document.querySelectorAll(".deck").forEach((deck,index)=>{
-  const d = index === 0 ? "A" : "B";
-  const sliders = deck.querySelectorAll(".eq input");
-
-  if(sliders.length >= 3){
-    sliders[0].addEventListener("input",()=>{
-      eqValues[d].high = Number(sliders[0].value);
-      if(eq[d]) eq[d].high.gain.value = eqValues[d].high;
-    });
-
-    sliders[1].addEventListener("input",()=>{
-      eqValues[d].mid = Number(sliders[1].value);
-      if(eq[d]) eq[d].mid.gain.value = eqValues[d].mid;
-    });
-
-    sliders[2].addEventListener("input",()=>{
-      eqValues[d].low = Number(sliders[2].value);
-      if(eq[d]) eq[d].low.gain.value = eqValues[d].low;
-    });
-  }
-});
-
-
-  if (!audio[d] || !audioContext) return;
-
-  if (audioSources[d]) return;
-
-  const source = audioContext.createMediaElementSource(audio[d]);
-
-  const low = audioContext.createBiquadFilter();
-  low.type = "lowshelf";
-  low.frequency.value = 250;
-
-  const mid = audioContext.createBiquadFilter();
-  mid.type = "peaking";
-  mid.frequency.value = 1000;
-  mid.Q.value = 1;
-
-  const high = audioContext.createBiquadFilter();
-  high.type = "highshelf";
-  high.frequency.value = 4000;
-
-  source.connect(low);
-  low.connect(mid);
-  mid.connect(high);
-  high.connect(audioContext.destination);
-
-  audioSources[d] = source;
-  eq[d] = {low, mid, high};
-}
-
-const fxNames=["DELAY","ECHO","PING PONG","SPIRAL","REVERB","TRANS","FILTER","FLANGER","PHASER","PITCH","SLIP ROLL","ROLL","VINYL BRAKE","HELIX"];
-document.getElementById("beatfx").innerHTML=fxNames.map(x=>'<button onclick="effect(this)">'+x+'</button>').join("");
 function tab(id,b){
-["mix","music","fx"].forEach(x=>document.getElementById(x).hidden=x!==id);
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
+  ["mix","music","fx"].forEach(x=>{
+    document.getElementById(x).hidden=x!==id;
+  });
+  document.querySelectorAll("nav button").forEach(x=>{
+    x.classList.remove("active");
+  });
+  b.classList.add("active");
 }
-function message(t){document.getElementById("status").textContent=t}
 
-function playDeck(d){
+function createAudioEngine(d){
+  if(!audio[d] || !audioContext) return;
+
+  if(audioSources[d]) return;
+
+  const source=audioContext.createMediaElementSource(audio[d]);
+
+  const low=audioContext.createBiquadFilter();
+  low.type="lowshelf";
+  low.frequency.value=250;
+  low.gain.value=eqValues[d].low;
+
+  const mid=audioContext.createBiquadFilter();
+  mid.type="peaking";
+  mid.frequency.value=1000;
+  mid.Q.value=1;
+  mid.gain.value=eqValues[d].mid;
+
+  const high=audioContext.createBiquadFilter();
+  high.type="highshelf";
+  high.frequency.value=4000;
+  high.gain.value=eqValues[d].high;
+
+  const filter=audioContext.createBiquadFilter();
+  filter.type="lowpass";
+  filter.frequency.value=20000;
+
+  const gain=audioContext.createGain();
+  gain.gain.value=0.8;
+
+  source.connect(low);
+  low.connect(mid);
+  mid.connect(high);
+  high.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioContext.destination);
+
+  audioSources[d]=source;
+  eq[d]={low,mid,high};
+  filters[d]=filter;
+  gains[d]=gain;
+}
+
+async function playDeck(d){
   if(!audio[d]){
-    message("Carga una canción desde MUSIC para usar el deck "+d);
+    message("LOAD A TRACK · DECK "+d);
     return;
   }
 
-  if(playing[d]){
-    audio[d].pause();
-    playing[d]=false;
-  } else {
-    try {
-      if(!audioContext){
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  try{
+    if(!audioContext){
+      const AC=window.AudioContext || window.webkitAudioContext;
+      if(!AC){
+        message("AUDIO NOT SUPPORTED");
+        return;
       }
-
-      setupEQ(d);
-
-      if(audioContext.state === "suspended"){
-        audioContext.resume();
-      }
-
-      audio[d].play().then(()=>{
-        playing[d]=true;
-        message("DECK "+d+" PLAYING · EQ ACTIVE");
-      }).catch(()=>{
-        playing[d]=false;
-        message("No se pudo iniciar el audio");
-      });
-
-    } catch(error) {
-      message("ERROR DE AUDIO: "+error.message);
+      audioContext=new AC();
     }
+
+    if(playing[d]){
+      audio[d].pause();
+      playing[d]=false;
+      message("DECK "+d+" PAUSED");
+      return;
+    }
+
+    createAudioEngine(d);
+
+    if(audioContext.state==="suspended"){
+      await audioContext.resume();
+    }
+
+    await audio[d].play();
+    playing[d]=true;
+    message("DECK "+d+" PLAYING · EQ ACTIVE");
+
+  }catch(error){
+    playing[d]=false;
+    message("AUDIO ERROR · "+error.message);
   }
-
-  if(!playing[d]) message("DECK "+d+" PAUSED");
 }
 
-if(!audio[d]){message("Carga una canción desde MUSIC para usar el deck "+d);return}
-if(playing[d]){audio[d].pause();playing[d]=false}
-else{audio[d].play();playing[d]=true}
-message("DECK "+d+(playing[d]?" PLAYING":" PAUSED"));
+function cue(d){
+  if(audio[d]){
+    audio[d].pause();
+    audio[d].currentTime=0;
+    playing[d]=false;
+    message("CUE · DECK "+d);
+  }else{
+    message("NO TRACK · DECK "+d);
+  }
 }
-function cue(d){if(audio[d]){audio[d].pause();audio[d].currentTime=0;playing[d]=false}message("CUE · DECK "+d)}
-function sync(){message("SYNC · Próximamente sincronización BPM real")}
-function effect(b){b.classList.toggle("active");message("FX SELECTED · "+b.textContent)}
 
-document.getElementById("files").addEventListener("change",e=>{
-  [...e.target.files].forEach(f=>{
-    let url=URL.createObjectURL(f);
-    files.push({name:f.name,url});
+function sync(){
+  message("SYNC · BPM SYNC COMING SOON");
+}
 
-    let row=document.createElement("p");
-    row.textContent=f.name+" ";
+function effect(b){
+  b.classList.toggle("active");
+  message("FX SELECTED · "+b.textContent);
+}
 
-    ["A","B"].forEach(d=>{
-      let b=document.createElement("button");
-      b.textContent="LOAD "+d;
+const fxNames=[
+  "DELAY","ECHO","PING PONG","SPIRAL",
+  "REVERB","TRANS","FILTER","FLANGER",
+  "PHASER","PITCH","SLIP ROLL","ROLL",
+  "VINYL BRAKE","HELIX"
+];
 
-      b.onclick=()=>{
-        if(audio[d]){
-          audio[d].pause();
-        }
+document.getElementById("beatfx").innerHTML=
+  fxNames.map(x=>'<button onclick="effect(this)">'+x+'</button>').join("");
 
-        if(audioSources[d]){
-          audioSources[d].disconnect();
-          audioSources[d]=null;
-        }
+function connectEQ(){
+  document.querySelectorAll(".deck").forEach((deck,index)=>{
+    const d=index===0?"A":"B";
+    const sliders=deck.querySelectorAll(".eq input");
+
+    ["high","mid","low"].forEach((band,i)=>{
+      sliders[i].addEventListener("input",()=>{
+        const value=Number(sliders[i].value);
+        eqValues[d][band]=value;
 
         if(eq[d]){
-          eq[d].low.disconnect();
-          eq[d].mid.disconnect();
-          eq[d].high.disconnect();
-          eq[d]=null;
+          eq[d][band].gain.value=value;
         }
+      });
+    });
 
-        audio[d]=new Audio(url);
-        playing[d]=false;
+    deck.querySelector(".filter-control").addEventListener("input",e=>{
+      if(filters[d]){
+        const value=Number(e.target.value);
+        filters[d].frequency.value=
+          1000*Math.pow(20,value/100);
+      }
+    });
+  });
+}
 
-        document.getElementById("track"+d).textContent=f.name;
-        message("TRACK LOADED · DECK "+d);
-      };
+function updateVolumes(){
+  if(!gains.A || !gains.B) return;
 
-      row.appendChild(b);
+  const cross=Number(document.getElementById("crossfader").value)/100;
+  const volA=Number(document.getElementById("volumeA").value)/100;
+  const volB=Number(document.getElementById("volumeB").value)/100;
+
+  gains.A.gain.value=volA*Math.cos(cross*Math.PI/2);
+  gains.B.gain.value=volB*Math.sin(cross*Math.PI/2);
+}
+
+["volumeA","volumeB","crossfader"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",updateVolumes);
+});
+
+function loadTrack(d,url,name){
+  if(audio[d]){
+    audio[d].pause();
+    audio[d].src="";
+  }
+
+  if(audioSources[d]){
+    audioSources[d].disconnect();
+    eq[d].low.disconnect();
+    eq[d].mid.disconnect();
+    eq[d].high.disconnect();
+    filters[d].disconnect();
+    gains[d].disconnect();
+
+    audioSources[d]=null;
+    eq[d]=null;
+    filters[d]=null;
+    gains[d]=null;
+  }
+
+  audio[d]=new Audio(url);
+  audio[d].preload="auto";
+  playing[d]=false;
+
+  audio[d].addEventListener("ended",()=>{
+    playing[d]=false;
+    message("TRACK ENDED · DECK "+d);
+  });
+
+  document.getElementById("track"+d).textContent=name;
+  message("TRACK LOADED · DECK "+d);
+}
+
+document.getElementById("files").addEventListener("change",e=>{
+  [...e.target.files].forEach(file=>{
+    const url=URL.createObjectURL(file);
+    const row=document.createElement("p");
+    row.textContent=file.name+" ";
+
+    ["A","B"].forEach(d=>{
+      const button=document.createElement("button");
+      button.textContent="LOAD "+d;
+      button.addEventListener("click",()=>{
+        loadTrack(d,url,file.name);
+      });
+      row.appendChild(button);
     });
 
     document.getElementById("library").appendChild(row);
   });
+
+  e.target.value="";
 });
 
 ["A","B"].forEach(d=>{
-let disc=document.getElementById("disc"+d);
-disc.addEventListener("pointerdown",()=>message("JOG · DECK "+d));
+  document.getElementById("disc"+d).addEventListener("pointerdown",()=>{
+    message("JOG · DECK "+d);
+  });
 });
+
+connectEQ();
 </script>
 </body>
 </html>
